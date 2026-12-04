@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090607">
+<title>MAX YASHTA3IL</title>
+<style>
+:root{--red:#ff263d;--dark:#090607;--panel:#171114;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--dark);color:#fff;font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+header{height:72px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#100b0d;border-bottom:1px solid #3b151d;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:1000;letter-spacing:2px;direction:ltr;text-shadow:0 0 18px #ff263d}
+.logo span{color:var(--red)}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#ff694b,#8b101e 60%,#26070b);box-shadow:0 0 17px #ff263d66;font-weight:1000}
+.hero{padding:48px 6% 38px;background:radial-gradient(ellipse at 50% 0%,#64121e 0%,#260b11 35%,#090607 78%);text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,#ff263d12,transparent);animation:shine 5s infinite}
+@keyframes shine{0%,100%{transform:translateX(-40%)}50%{transform:translateX(40%)}}
+.hero small{color:#ff9a9f;letter-spacing:4px;font-size:11px}
+.hero h1{font-size:clamp(34px,8vw,64px);margin:15px 0 5px;font-weight:1000;text-shadow:0 0 28px #ff263d88}
+.hero h1 span{color:#ff394b}
+.hero p{color:#c9aeb2;font-size:14px;margin:10px 0}
+.hero .flame{font-size:28px;filter:drop-shadow(0 0 12px #ff263d)}
+main{max-width:1250px;margin:auto;padding:24px 5% 100px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:190px;background:#191316;border:1px solid #47212a;border-radius:12px;padding:14px;color:#fff;outline:none}
+.search:focus{border-color:var(--red)}
+.tab{background:#1c1317;color:#ccc;border:1px solid #40202a;padding:12px 17px;border-radius:10px}
+.tab.active{background:#681421;border-color:#ff394b;color:white}
+.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.heading h2{font-size:19px;margin:0}
+.heading span{font-size:13px;color:#ff6574}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:17px}
+.card{background:#171114;border:1px solid #321a21;border-radius:15px;overflow:hidden;transition:.25s}
+.card:active{transform:scale(.98)}
+.card:hover{border-color:#a92135;box-shadow:0 8px 28px #0009}
+.thumb{aspect-ratio:16/10;position:relative;background:#1a0b0e;cursor:pointer;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
+.card:hover .thumb img{transform:scale(1.05)}
+.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#e9233bdc;border:1px solid #ff9aa5;box-shadow:0 0 25px #ff263d99;font-size:20px}
+.number{position:absolute;top:10px;right:10px;background:#090607cc;border:1px solid #74303b;padding:5px 9px;border-radius:7px;font-size:11px}
+.details{padding:12px}
+.filename{direction:ltr;text-align:left;color:#ddd;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actions{display:flex;gap:7px;margin-top:12px}
+.action{flex:1;padding:9px 5px;background:#26171c;color:#fff;border:1px solid #48232c;border-radius:8px;font-size:12px;text-decoration:none;text-align:center}
+.action.primary{background:#a8172b;border-color:#df263d}
+.empty{text-align:center;color:#999;padding:45px;display:none}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#100b0df2;border-top:1px solid #40202a;display:flex;justify-content:space-around;padding:12px 5px calc(12px + env(safe-area-inset-bottom));z-index:6;backdrop-filter:blur(12px)}
+.bottom button{background:none;border:0;color:#aaa;font-size:12px;display:grid;gap:5px;justify-items:center}
+.bottom button.active{color:#ff5266}
+.bottom b{font-size:19px}
+.player{position:fixed;inset:0;background:#000e;z-index:15;display:none;align-items:center;justify-content:center;padding:15px}
+.player.show{display:flex}
+.playerbox{width:min(900px,100%);background:#171114;border:1px solid #6a2634;border-radius:16px;overflow:hidden}
+.ptop{padding:13px;display:flex;justify-content:space-between;align-items:center}
+.close{background:#3b1820;color:#fff;border:0;border-radius:8px;padding:9px 13px}
+#video{width:100%;max-height:72vh;background:#000;display:block}
+.pinfo{padding:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pinfo strong{direction:ltr;overflow-wrap:anywhere;font-size:12px}
+.pinfo a{color:white;background:#a8172b;padding:9px 13px;border-radius:8px;text-decoration:none;font-size:12px}
+footer{text-align:center;color:#76565c;padding:25px;font-size:11px}
+.gate{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 35%,#481019,#10090c 65%,#050405);z-index:30;display:flex;align-items:center;justify-content:center;padding:22px}
+.gatebox{width:min(430px,100%);text-align:center;border:1px solid #8e293b;background:#150d10;border-radius:22px;padding:30px 23px;box-shadow:0 0 55px #ff263d25}
+.gatebrand{font-size:37px;font-weight:1000;letter-spacing:3px;color:#ff334b;text-shadow:0 0 24px #ff263d}
+.age{font-size:55px;margin:16px}
+.gate h2{font-size:21px}
+.gate p{color:#c4adb1;line-height:1.8;font-size:14px}
+.enter{width:100%;border:0;border-radius:11px;background:linear-gradient(100deg,#9d1025,#ff3048);color:white;padding:15px;font-weight:bold;margin-top:12px}
+.exit{width:100%;border:1px solid #59303a;border-radius:11px;background:#211419;color:#ddd;padding:13px;margin-top:9px}
+@media(max-width:550px){header{height:62px}.hero{padding:38px 5% 30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.details{padding:9px}.filename{font-size:10px}.action{font-size:10px}.toolbar{gap:7px}.tab{padding:11px 12px}}
+</style>
+
+<style id="MAX_PREMIUM_NOTIFICATIONS">
+#maxNoticeBtn{position:fixed;z-index:9998;right:18px;bottom:105px;border:1px solid #ff334c;background:linear-gradient(135deg,#26070d,#080808);color:white;border-radius:40px;padding:13px 19px;box-shadow:0 0 22px #ff173c88;font-size:15px;font-weight:bold;cursor:pointer}
+#maxNoticeBadge{background:#ff183d;color:white;border-radius:20px;padding:2px 7px;margin-right:7px}
+#maxNoticePanel{display:none;position:fixed;z-index:9999;inset:0;background:#000c;align-items:flex-end;justify-content:center}
+#maxNoticePanel.open{display:flex}
+.max-sheet{width:min(100%,560px);max-height:82vh;overflow:auto;background:linear-gradient(160deg,#18070b,#080808 55%);border:1px solid #a82a3c;border-radius:25px 25px 0 0;padding:20px;color:#fff;box-shadow:0 0 35px #ff183c55}
+.max-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #51202a;padding-bottom:14px}
+.max-head h2{margin:0;color:#ff4058}
+.max-close{background:#321018;color:white;border:1px solid #a83245;border-radius:50%;width:38px;height:38px;font-size:20px}
+.max-msg{background:#160d10;border:1px solid #49202a;border-radius:15px;padding:13px;margin:12px 0}
+.max-msg small{color:#ff7588}
+.max-actions{display:flex;gap:8px;margin-top:12px}
+.max-actions button,.max-send{background:#e9233b;color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:bold}
+#maxChat{display:none;margin-top:15px;border-top:1px solid #51202a;padding-top:14px}
+#maxChat textarea{width:100%;box-sizing:border-box;min-height:75px;background:#090909;color:white;border:1px solid #74303b;border-radius:12px;padding:12px;resize:vertical}
+#maxImagePreview{display:none;max-width:100%;max-height:180px;border-radius:12px;margin:10px 0}
+.max-user-msg{background:#32101a;border:1px solid #8e2639;border-radius:14px;padding:11px;margin:9px 0;text-align:right}
+.max-file{display:inline-block;background:#211015;border:1px solid #74303b;border-radius:10px;padding:10px;margin-top:8px}
+@media(max-width:500px){#maxNoticeBtn{bottom:95px;right:12px}.max-sheet{padding:15px}}
+</style>
+
+
+<style id="MAX_PREMIUM_V2">
+:root{
+ --red:#ff2345;
+ --red2:#a90828;
+ --bg:#070608;
+ --panel:#130e12;
+ --line:#48202b;
+}
+html{scroll-behavior:smooth}
+body{
+ background:
+ radial-gradient(ellipse at 50% -15%,#3b0c19 0%,transparent 48%),
+ #070608;
+ color:#fff;
+}
+header{
+ background:rgba(12,8,11,.94);
+ border-bottom:1px solid #702033;
+ box-shadow:0 8px 30px #0008;
+ backdrop-filter:blur(18px);
+}
+.logo{
+ font-size:clamp(19px,5vw,27px);
+ text-shadow:0 0 12px #ff234588,0 0 30px #ff234533;
+}
+.logo span{color:#ff526b}
+.avatar{
+ border:1px solid #ff536b;
+ box-shadow:0 0 12px #ff234566, inset 0 0 12px #ff234544;
+ animation:maxPulse 3s infinite;
+}
+@keyframes maxPulse{
+ 50%{box-shadow:0 0 25px #ff234599,inset 0 0 15px #ff234566}
+}
+.hero{
+ padding:58px 5% 45px;
+ background:
+ radial-gradient(ellipse at 50% 0%,#86172b 0%,#360b17 38%,#10080d 75%,#070608 100%);
+ border-bottom:1px solid #4c1827;
+}
+.hero h1{
+ letter-spacing:-1px;
+ text-shadow:0 0 15px #ff234577,0 0 45px #ff234444;
+}
+.hero p{color:#e2c2ca}
+.hero .flame{animation:maxFlame 2s ease-in-out infinite alternate}
+@keyframes maxFlame{
+ to{transform:scale(1.18);filter:drop-shadow(0 0 20px #ff2345)}
+}
+main{padding-top:30px}
+.search{
+ background:#100c10;
+ border:1px solid #572332;
+ border-radius:14px;
+ box-shadow:inset 0 0 15px #0008;
+}
+.search:focus{
+ border-color:#ff3655;
+ box-shadow:0 0 0 3px #ff234522,0 0 22px #ff234422;
+}
+.tab{
+ border:1px solid #51212e;
+ background:linear-gradient(145deg,#211219,#100b0e);
+ transition:.2s;
+}
+.tab.active{
+ background:linear-gradient(135deg,#d51b3c,#710c24);
+ border-color:#ff536b;
+ box-shadow:0 0 18px #ff234544;
+}
+.heading{
+ padding:13px 15px;
+ border-right:3px solid #ff294a;
+ background:linear-gradient(90deg,transparent,#210d14);
+ border-radius:5px;
+}
+.heading h2{font-size:19px}
+.heading span{color:#ff7184}
+.grid{gap:15px}
+.card{
+ background:linear-gradient(155deg,#21141b,#100c10 70%);
+ border:1px solid #48202b;
+ border-radius:17px;
+ box-shadow:0 8px 25px #0007;
+ transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.card:hover{
+ transform:translateY(-4px);
+ border-color:#e52b4d;
+ box-shadow:0 12px 32px #8b102533;
+}
+.thumb{
+ aspect-ratio:16/11;
+ background:#160a10;
+}
+.thumb img{transition:transform .45s,filter .3s}
+.card:hover .thumb img{
+ transform:scale(1.07);
+ filter:brightness(1.12);
+}
+.play{
+ background:linear-gradient(135deg,#ff3455,#9d0928);
+ border:1px solid #ff9aa9;
+ box-shadow:0 0 25px #ff234599;
+}
+.number{
+ background:#10070cdd;
+ border:1px solid #a82b43;
+ color:#ff9baa;
+}
+.details{padding:13px}
+.filename{color:#e9dce0}
+.action{
+ border:1px solid #512432;
+ background:linear-gradient(145deg,#30151f,#180e13);
+ border-radius:10px;
+ transition:.2s;
+}
+.action:active,.tab:active{transform:scale(.95)}
+.action.primary{
+ background:linear-gradient(120deg,#e92345,#9d102c);
+ border-color:#ff6178;
+ box-shadow:0 4px 15px #b5103033;
+}
+.bottom{
+ background:rgba(10,7,10,.94);
+ border-top:1px solid #652033;
+ backdrop-filter:blur(20px);
+ box-shadow:0 -8px 25px #0008;
+}
+.bottom button{transition:.2s}
+.bottom button.active{color:#ff526d;text-shadow:0 0 12px #ff2345}
+.bottom b{font-size:22px}
+.playerbox{
+ background:#100b10;
+ border:1px solid #a52a43;
+ box-shadow:0 0 45px #e51e3b33;
+}
+.ptop{background:linear-gradient(90deg,#260d17,#100b10)}
+.close{
+ background:#68162a;
+ border:1px solid #b52a46;
+}
+.pinfo a{
+ background:linear-gradient(120deg,#e92345,#9d102c);
+ border:1px solid #ff647b;
+}
+.gate{
+ background:
+ radial-gradient(ellipse at 50% 35%,#671426 0%,#190910 55%,#050405 100%);
+}
+.gatebox{
+ border:1px solid #a72b46;
+ background:linear-gradient(150deg,#211019,#0d090d);
+ box-shadow:0 0 60px #ff234533, inset 0 0 25px #ff23440a;
+}
+.gatebrand{text-shadow:0 0 15px #ff2345,0 0 35px #ff234577}
+.enter{
+ background:linear-gradient(110deg,#9f102c,#ff3153);
+ box-shadow:0 5px 20px #ff234544;
+}
+.exit{background:#180f14}
+#maxNoticeBtn{
+ background:linear-gradient(135deg,#4b0c1c,#10080d);
+ border:1px solid #ff536b;
+ box-shadow:0 0 20px #ff234566;
+}
+.max-sheet{
+ background:linear-gradient(155deg,#260d17,#0a080b 75%);
+ border-color:#b72d49;
+}
+.max-msg{border-color:#672638}
+footer{padding-bottom:105px}
+@media(max-width:550px){
+ header{padding:0 4%}
+ .hero{padding:43px 5% 32px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .card{border-radius:13px}
+ .thumb{aspect-ratio:4/3}
+ .details{padding:9px}
+ .actions{gap:5px}
+ .action{padding:9px 3px}
+ .heading{margin-bottom:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+
+</head>
+<body>
+
+<div class="gate" id="gate">
+ <div class="gatebox">
+  <div class="gatebrand">MAX</div>
+  <div class="age">🔞</div>
+  <h2>هل تبلغ 18 عاماً أو أكثر؟</h2>
+  <p>هذا الموقع مخصص للبالغين فقط. يجب أن يكون عمرك 18 عاماً أو أكثر للمتابعة.</p>
+  <button class="enter" onclick="enterSite()">نعم، أبلغ 18 عاماً أو أكثر</button>
+  <button class="exit" onclick="leaveSite()">خروج</button>
+ </div>
+</div>
+
+<header>
+ <div class="logo">MAX <span>YASHTA3IL</span></div>
+ <div class="avatar">M</div>
+</header>
+
+<section class="hero">
+ <div class="flame">🔥</div>
+ <small>WELCOME TO THE WORLD OF MAX</small>
+ <h1>MAX <span>YASHTA3IL</span></h1>
+ <p>ماكس يشتعل · مكتبتك الخاصة</p>
+</section>
+
+<main>
+ <div class="toolbar">
+  <input class="search" id="search" placeholder="ابحث عن فيديو..." oninput="render()">
+  <button class="tab active" id="allTab" onclick="setFilter('all')">كل الفيديوهات</button>
+  <button class="tab" id="favTab" onclick="setFilter('fav')">★ المفضلة</button>
+ </div>
+ <div class="heading"><h2 id="sectionTitle">أحدث الفيديوهات</h2><span id="count">...</span></div>
+ <div class="grid" id="grid"></div>
+ <div class="empty" id="empty">لا توجد فيديوهات هنا</div>
+</main>
+
+<nav class="bottom">
+ <button class="active" onclick="setFilter('all')"><b>⌂</b>الرئيسية</button>
+ <button onclick="setFilter('fav')"><b>♡</b>المفضلة</button>
+ <button onclick="document.getElementById('search').focus()"><b>⌕</b>بحث</button>
+</nav>
+
+<div class="player" id="player" onclick="if(event.target===this)closePlayer()">
+ <div class="playerbox">
+  <div class="ptop"><b>🔥 MAX PLAYER</b><button class="close" onclick="closePlayer()">✕</button></div>
+  <video id="video" controls playsinline></video>
+  <div class="pinfo"><strong id="playingName"></strong><a id="download" download>تنزيل الفيديو</a></div>
+ </div>
+</div>
+
+<footer>MAX YASHTA3IL · LOCAL VIDEO LIBRARY</footer>
+
+<script>
+let videos=[];
+let favorites=JSON.parse(localStorage.getItem('max_favs')||'[]');
+let filter='all';
+function enterSite(){document.getElementById('gate').style.display='none'}
+function leaveSite(){document.body.innerHTML='<div style="background:#090607;color:white;height:100vh;display:grid;place-items:center;font-family:Arial">تم إغلاق صفحة الدخول</div>'}
+function safe(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')}
+function setFilter(f){
+ filter=f;
+ document.getElementById('allTab').classList.toggle('active',f==='all');
+ document.getElementById('favTab').classList.toggle('active',f==='fav');
+ document.getElementById('sectionTitle').textContent=f==='all'?'أحدث الفيديوهات':'الفيديوهات المفضلة';
+ render();
+}
+function render(){
+ let q=document.getElementById('search').value.toLowerCase();
+ let list=videos.filter(v=>v.toLowerCase().includes(q)&&(filter==='all'||favorites.includes(v)));
+ document.getElementById('count').textContent=list.length+' فيديو';
+ document.getElementById('empty').style.display=list.length?'none':'block';
+ document.getElementById('grid').innerHTML=list.map(v=>{
+  let id=v.replace(/\.[^.]+$/,'');
+  let url='./videos/'+encodeURIComponent(v);
+  let thumb='/thumbs/'+encodeURIComponent(id)+'.jpg';
+  let i=videos.indexOf(v);
+  return `<article class="card">
+   <div class="thumb" onclick="openPlayer(${i})">
+    <img src="${thumb}" loading="lazy" onerror="this.style.opacity='.12'">
+    <div class="play">▶</div><span class="number">MAX</span>
+   </div>
+   <div class="details">
+    <div class="filename">${safe(v)}</div>
+    <div class="actions">
+     <button class="action primary" onclick="openPlayer(${i})">▶ مشاهدة</button>
+     <button class="action" onclick="toggleFav(${JSON.stringify(v)})">${favorites.includes(v)?'★':'☆'}</button>
+     <button class="action" onclick="shareVideo(${JSON.stringify(v)})">مشاركة</button>
+    </div>
+   </div></article>`;
+ }).join('');
+}
+function toggleFav(v){
+ favorites=favorites.includes(v)?favorites.filter(x=>x!==v):[...favorites,v];
+ localStorage.setItem('max_favs',JSON.stringify(favorites));render();
+}
+function openPlayer(i){
+ let v=videos[i],url='./videos/'+encodeURIComponent(v);
+ let el=document.getElementById('video');
+ el.src=url;
+ document.getElementById('playingName').textContent=v;
+ document.getElementById('download').href=url;
+ document.getElementById('download').download=v;
+ document.getElementById('player').classList.add('show');
+ el.play().catch(()=>{});
+}
+function closePlayer(){
+ let el=document.getElementById('video');
+ el.pause();el.removeAttribute('src');el.load();
+ document.getElementById('player').classList.remove('show');
+}
+async function shareVideo(v){
+ let url='./videos/'+encodeURIComponent(v);
+ try{
+  if(navigator.share) await navigator.share({title:'MAX YASHTA3IL',url});
+  else if(navigator.clipboard){await navigator.clipboard.writeText(url);alert('تم نسخ الرابط');}
+  else alert(url);
+ }catch(e){}
+}
+fetch('./videos.json').then(r=>r.json()).then(d=>{videos=d;render()}).catch(()=>{document.getElementById('count').textContent='تعذر تحميل الفيديوهات'});
+</script>
+
+<script>
+/* MAX_PREMIUM_NOTIFICATIONS */
+(()=>{
+ const messages=[
+  "🔥 ماكس لديه فيديوهات جديدة بانتظارك",
+  "❤️ ماكس يحب وجودك هنا",
+  "🙈 ماكس يشعر بالخجل عندما تشاهده",
+  "💌 ماكس اشتاق إلى زيارتك",
+  "✨ ماكس جهّز لك شيئاً مميزاً اليوم"
+ ];
+ const chosen=messages[Math.floor(Math.random()*messages.length)];
+ const history=JSON.parse(sessionStorage.getItem('max_demo_notices')||'[]');
+ history.unshift({text:chosen,time:new Date().toLocaleTimeString()});
+ sessionStorage.setItem('max_demo_notices',JSON.stringify(history.slice(0,10)));
+
+ const root=document.createElement('div');
+ root.innerHTML=`
+ <button id="maxNoticeBtn">🔔 الإشعارات <span id="maxNoticeBadge">1</span></button>
+ <div id="maxNoticePanel">
+  <section class="max-sheet">
+   <div class="max-head"><h2>🔥 رسائل ماكس</h2><button class="max-close" id="maxNoticeClose">×</button></div>
+   <div id="maxNoticeList"></div>
+   <div id="maxChat">
+    <h3>💬 محادثة تجريبية مع ماكس</h3>
+    <div id="maxChatMessages"><div class="max-msg"><small>MAX</small><br>أهلاً بعودتك ❤️ أنا سعيد بوجودك هنا.</div></div>
+    <textarea id="maxReply" placeholder="اكتب رسالتك إلى ماكس..."></textarea>
+    <img id="maxImagePreview" alt="معاينة الصورة">
+    <div class="max-actions">
+     <label class="max-file">📷 إرفاق صورة<input id="maxImageInput" type="file" accept="image/*" hidden></label>
+     <button class="max-send" id="maxSend">إرسال تجريبي</button>
+    </div>
+    <small>هذه محادثة وهمية محفوظة في جلسة المتصفح فقط. لا يتم إرسال الرسائل أو الصور لأي شخص.</small>
+   </div>
+  </section>
+ </div>`;
+ document.body.appendChild(root);
+
+ const panel=document.getElementById('maxNoticePanel');
+ const list=document.getElementById('maxNoticeList');
+ const chat=document.getElementById('maxChat');
+ const badge=document.getElementById('maxNoticeBadge');
+
+ function renderNotices(){
+  list.innerHTML='';
+  history.forEach((n,i)=>{
+   const item=document.createElement('div');
+   item.className='max-msg';
+   const title=document.createElement('div');
+   title.textContent=n.text;
+   const time=document.createElement('small');
+   time.textContent='MAX • '+n.time;
+   const reply=document.createElement('button');
+   reply.className='max-send';
+   reply.textContent='رد على ماكس 💌';
+   reply.onclick=()=>{chat.style.display='block';document.getElementById('maxReply').focus()};
+   item.append(title,time,document.createElement('br'),reply);
+   list.appendChild(item);
+  });
+ }
+ renderNotices();
+
+ document.getElementById('maxNoticeBtn').onclick=()=>{panel.classList.add('open');badge.textContent='0'};
+ document.getElementById('maxNoticeClose').onclick=()=>panel.classList.remove('open');
+ panel.addEventListener('click',e=>{if(e.target===panel)panel.classList.remove('open')});
+
+ let imageData='';
+ document.getElementById('maxImageInput').onchange=e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  if(!file.type.startsWith('image/'))return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+   imageData=reader.result;
+   const preview=document.getElementById('maxImagePreview');
+   preview.src=imageData;
+   preview.style.display='block';
+  };
+  reader.readAsDataURL(file);
+ };
+ document.getElementById('maxSend').onclick=()=>{
+  const input=document.getElementById('maxReply');
+  const value=input.value.trim();
+  if(!value&&!imageData){input.focus();return}
+  const bubble=document.createElement('div');
+  bubble.className='max-user-msg';
+  if(value){const t=document.createElement('div');t.textContent=value;bubble.appendChild(t)}
+  if(imageData){const im=document.createElement('img');im.src=imageData;im.style.cssText='max-width:100%;max-height:150px;border-radius:10px;margin-top:8px';bubble.appendChild(im)}
+  document.getElementById('maxChatMessages').appendChild(bubble);
+  input.value='';
+  imageData='';
+  document.getElementById('maxImagePreview').style.display='none';
+  document.getElementById('maxImageInput').value='';
+  const answer=document.createElement('div');
+  answer.className='max-msg';
+  answer.textContent='MAX ❤️: وصلت رسالتك التجريبية! يسعدني وجودك.';
+  document.getElementById('maxChatMessages').appendChild(answer);
+ };
+})();
+</script>
+
+</body>
+</html>

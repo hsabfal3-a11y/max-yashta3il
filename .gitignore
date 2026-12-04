@@ -1,0 +1,6 @@
+cookies.txt
+*.part
+index_backup_*.html
+download_remaining.sh
+downloaded.txt
+gallery-dl/
