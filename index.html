@@ -358,7 +358,7 @@ function render(){
  document.getElementById('grid').innerHTML=list.map(v=>{
   let id=v.replace(/\.[^.]+$/,'');
   let url='./videos/'+encodeURIComponent(v);
-  let thumb='/thumbs/'+encodeURIComponent(id)+'.jpg';
+  let thumb='./thumbs/'+encodeURIComponent(id)+'.jpg';
   let i=videos.indexOf(v);
   return `<article class="card">
    <div class="thumb" onclick="openPlayer(${i})">
